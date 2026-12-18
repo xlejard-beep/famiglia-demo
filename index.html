@@ -617,9 +617,149 @@ dd.cost{justify-content:flex-end}
   .lens button{width:32px;height:32px}
 }
 @media(max-width:355px){.city-buttons{gap:4px}.city-buttons .outline{padding:8px}.city-head h1{font-size:19px}.city-top{gap:0}}
+
+html[data-famiglia-custom] :is(.identity>span,.score-name,.score-name>span,.member>span,.page-head>div,.sheet-inner h2,.family-record h2,.chronicle span,#toast){
+  min-width:0;overflow-wrap:anywhere
+}
+html[data-famiglia-custom] .profile b{
+  display:block;max-width:clamp(110px,10vw,190px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+body.at-gate{padding:0;background:#110e0c}
+body.at-gate :is(#rail,#dock,#top,#content,#alerts),body:not(.at-gate) #gate,[hidden]{display:none!important}
+#gate{position:relative;display:flex;align-items:center;min-height:100vh;min-height:100svh;isolation:isolate;color:#f8ecd5;overflow:hidden;padding:74px 0 42px}
+.gate-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f0c0afc 0%,#15100df2 23%,#170e08ce 34%,#130b055e 53%,transparent 72%),linear-gradient(0deg,#0b0806da,transparent 42%),var(--city) 84% center/cover no-repeat}
+.gate-panel{width:clamp(340px,31vw,440px);margin-left:clamp(42px,8.5vw,220px);text-align:center;position:relative}
+.gate-brand{margin-bottom:clamp(36px,6vh,68px);color:#e4bb77}
+.gate-brand h1{color:#f7d79c;font:700 clamp(52px,5.25vw,77px)/1.22 Cinzel,Georgia,serif;letter-spacing:.065em;text-transform:uppercase;text-shadow:0 3px 14px #000;margin:8px 0 12px}
+.gate-brand .wings{gap:15px}
+.gate-brand .wings svg{width:84px;height:40px}
+.gate-brand .wings::before,.gate-brand .wings::after{width:52px;height:11px}
+.gate-date{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:650;font-size:13px;text-transform:uppercase;letter-spacing:.3em}
+.gate-date:before,.gate-date:after{content:'';width:46px;height:1px;background:linear-gradient(90deg,transparent,#cea465)}
+.gate-date:after{transform:rotate(180deg)}
+.gate-date i{width:5px;height:5px;transform:rotate(45deg);background:#d5a85c}
+#gate .get-app{position:absolute;right:clamp(20px,3vw,60px);top:calc(22px + env(safe-area-inset-top));padding:0 16px;font-weight:650;font-size:14px;border:1px solid #efcd8d7a;border-radius:6px;min-height:43px;background:#100b08cf;color:#ffdfa9;box-shadow:0 4px 14px #130a0144}
+.get-app svg{width:18px;height:18px}
+#gate-body{max-width:380px;margin:0 auto}
+#gate-body button{min-height:46px;font-weight:650;font-size:16px;width:100%;border-radius:6px}
+#gate-body button.gate-main,#gate-body button.gate-outline{min-height:54px}
+#gate-body button.gate-main{color:#271809;background:linear-gradient(#f3d599,#d8a85f);border:1px solid #e8c389;box-shadow:inset 0 1px #fff3cc80,0 5px 16px #0f09065c;font-weight:800}
+#gate-body button.gate-main:hover{filter:brightness(1.09)}
+#gate-body button.gate-outline{background:#1b1612bd;color:#ffe1ad;border:1px solid #c29961b0;margin:13px 0 10px}
+#gate-body button.gate-link{color:#e2bf8c;font-size:14px}
+#gate-body button.gate-demo{margin-top:7px;gap:10px;font-size:15px;font-weight:500;color:#f7ecda}
+#gate-body .gate-demo svg{color:#dab572}
+#gate-body button.gate-outline:hover,#gate .get-app:hover,#gate-body .gate-demo:hover,#gate-body .gate-link:hover{background:#553a239c;color:white}
+#gate-body .gate-back{width:auto;min-height:36px;font-size:14px;color:#edc990}
+#gate-body h2{color:#fff3dd;font-size:25px;margin-bottom:12px}
+#gate-body form{text-align:left;display:grid;gap:12px}
+#gate-body label{display:grid;gap:5px;font-weight:650;font-size:14px;color:#f8eaca}
+#gate-body input{font-size:16px;font-weight:500;border-radius:5px;border:1px solid #a68d6e99;background:#191511e8;padding:11px 13px;width:100%;min-width:0;color:#fffbf0;min-height:46px;outline-offset:1px}
+#gate-body input::placeholder{color:#b4a38d}
+#gate-body input:focus{border-color:#e4be7a}
+#gate-body input[type=file]{font-size:14px}
+#gate-body .gate-note{color:#dccdb9;line-height:1.45;font-size:13px;font-weight:450;margin:0 0 3px;text-align:left}
+#gate-body .gate-where{font-size:13px;text-align:center;color:#e3c592;margin:0 0 18px}
+#gate-error:not(:empty){border-radius:5px;background:#3b201b;color:#ffe0cc;padding:11px 13px;font-size:14px;margin:10px auto 0;max-width:380px}
+#gate.busy #gate-body{pointer-events:none;opacity:.76}
+#gate:not([data-view="home"]) .gate-brand .wings{display:none}
+#gate:not([data-view="home"]) .gate-brand{margin:0 auto 24px}
+#gate:not([data-view="home"]) .gate-brand h1{font-size:36px}
+#gate-info .sheet-inner{max-height:88dvh;overflow:auto}
+#gate-info ul{padding-left:19px}
+#gate-info li{margin:9px 0}
+#gate-info button,.gate-tools button{margin:5px 0;min-height:44px;width:100%}
+.gate-tools{margin:14px 0 20px;display:grid;gap:0}
+.gate-tools button{white-space:normal}
+.gate-tools .gate-signout{color:#914830}
+#vault-alert{position:fixed;bottom:80px;z-index:500;left:50%;transform:translateX(-50%);width:min(90vw,440px);background:#681b18;padding:16px;color:#fff4de;border-radius:5px}
+@media (display-mode:standalone){[data-gate=install]{display:none!important}}
+@media(max-width:860px),(max-aspect-ratio:1/1){
+  #gate{align-items:flex-end;justify-content:center;padding:calc(clamp(165px,38svh,510px) + env(safe-area-inset-top)) 0 calc(clamp(28px,6svh,90px) + env(safe-area-inset-bottom))}
+  .gate-art{background:linear-gradient(0deg,#100d0b 0% 29%,#100d0bf2 41%,#110e0c75 59%,#1d100900 77%),var(--city) 85% top/auto 73% no-repeat}
+  .gate-panel{margin:0;width:min(84%,400px)}
+  .gate-brand{margin-bottom:clamp(23px,4.2svh,48px)}
+  .gate-brand .wings svg{width:70px;height:34px}
+  .gate-brand .wings{gap:12px;filter:drop-shadow(0 1px 5px #100a04)}
+  .gate-brand h1{font-size:clamp(36px,12.9vw,62px)}
+  .gate-date{font-size:12px;gap:10px}
+  #gate .get-app{top:calc(env(safe-area-inset-top) + 15px);right:16px;padding:0 13px;min-height:40px;font-size:13px}
+  #gate:not([data-view="home"]){align-items:center;padding:calc(env(safe-area-inset-top) + 32px) 0 calc(18px + env(safe-area-inset-bottom))}
+  #gate:not([data-view="home"]) .get-app{display:none}
+  #gate:not([data-view="home"]) .gate-art{opacity:.22}
+  #gate:not([data-view="home"]) .gate-panel{width:min(89%,400px)}
+  #gate:not([data-view="home"]) .gate-brand{margin-bottom:18px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #gate{align-items:center;justify-content:flex-start;padding:24px 0}
+  .gate-art{background:linear-gradient(90deg,#110e0c 2%,#110e0ccf 42%,transparent 90%),var(--city) 84% center/cover no-repeat}
+  .gate-panel{margin-left:6vw;width:42vw}
+  .gate-brand h1{font-size:37px}.gate-brand{margin-bottom:18px}
+  #gate-body button.gate-main,#gate-body button.gate-outline{min-height:44px}
+  #gate .get-app{top:12px}
+}
+@media(max-width:360px){#gate-body h2{font-size:21px}}
+
 </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Famiglia">
+  <script>// Ce script est inclus dans la page avant les boutons de l'interface.
+(() => {
+  'use strict';
+  let deferred = null;
+  function remember(event) {
+    deferred = event;
+    window.dispatchEvent(new Event('famiglia-install-change'));
+  }
+  window.FamigliaInstall = {
+    get available() { return deferred !== null; },
+    async prompt() {
+      if (!deferred) return false;
+      const event = deferred;
+      remember(null);
+      try {
+        await event.prompt();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+  };
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    remember(event);
+  });
+  window.addEventListener('appinstalled', () => remember(null));
+  if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
+      .catch(error => console.warn('Mode hors ligne indisponible', error));
+  }
+})();
+</script>
 </head>
-<body>
+<body class="at-gate">
+<section id="gate" aria-label="Accueil de Famiglia">
+  <div class="gate-art" aria-hidden="true"></div>
+  <div class="gate-panel">
+    <div class="gate-brand">
+      <span class="wings"><svg aria-hidden="true" viewBox="0 0 100 48"><use href="#fedora"/></svg></span>
+      <h1>Famiglia</h1>
+      <div class="gate-date">Chicago <i></i> 1928</div>
+    </div>
+    <div id="gate-body"></div>
+    <p id="gate-error" role="alert"></p>
+  </div>
+  <button type="button" class="get-app" data-gate="install">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+    Installer Famiglia
+  </button>
+</section>
+<dialog id="gate-info" aria-labelledby="gate-title"></dialog>
+<div id="vault-alert" role="alert" hidden></div>
+
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="fedora" viewBox="0 0 100 48">
       <path d="M22 30 29 9Q30 5 35 5C41 5 46 8 51 7L66 3Q72 2 74 9L80 26Q57 20 22 30Z"/>
@@ -722,7 +862,380 @@ const ICON = {
 
 </script>
   <script>
+// Une partie par pseudo. Le code de jeu et la clé restent en mémoire, jamais
+// dans le stockage du navigateur, dans l’URL ou dans les fichiers de secours.
+const FamigliaVault = (() => {
+  'use strict';
+  const prefix = 'famiglia.coffre.1.';
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder('utf-8', {fatal:true});
+  const dataKey = name => prefix + name.normalize('NFC').trim().toLowerCase();
+  const allowed = /^famiglia\.essai\.(?:(?:chicago|rivals)\.v1(?:\.backup)?|(?:notifications|population)\.v1)$/;
+  const nameOk = (value,min) => typeof value === 'string' && value === value.trim() &&
+    value.length >= min && value.length <= 18 && /^[\p{Script=Latin}0-9][\p{Script=Latin}0-9 .’'-]*$/u.test(value);
+  const bytes = size => crypto.getRandomValues(new Uint8Array(size));
+  function to64(buffer) {
+    const data = new Uint8Array(buffer);
+    let s = '';
+    for (let i=0; i<data.length; i+=8192) s+=String.fromCharCode(...data.subarray(i,i+8192));
+    return btoa(s);
+  }
+  const decode = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const fail = msg => {throw new Error(msg)};
+  const bad = 'Pseudo ou code de jeu incorrect. Vérifiez aussi l’appareil utilisé.';
+  const corrupt = 'Cette sauvegarde est illisible ou incompatible.';
+  const busy = 'Ce compte est ouvert dans une autre fenêtre. Fermez-la avant de reprendre.';
+  const duplicate = 'Un compte porte déjà ce pseudo sur cet appareil.';
+  const unavailable = 'Stockage indisponible. Autorisez les données du site ou libérez de la place.';
+  const guard = () => {
+    if (!window.isSecureContext || !window.crypto?.subtle) fail('Ouvrez Famiglia dans Chrome avec sa véritable adresse HTTPS.');
+  };
+  function read(key) {
+    try {return localStorage.getItem(key)} catch {fail(unavailable)}
+  }
+  function write(key, value) {
+    try {localStorage.setItem(key, value)} catch {fail(unavailable)}
+  }
+  async function derive(code, salt) {
+    guard();
+    const material = await crypto.subtle.importKey('raw', encoder.encode(code),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,
+      {name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  }
+  function validate(player) {
+    if (!nameOk(player?.name,3)) fail('Pseudo de 3 à 18 caractères, commençant par une lettre ou un chiffre.');
+    if (!nameOk(player.family,2)) fail('Nom de famille de 2 à 18 caractères, commençant par une lettre ou un chiffre.');
+  }
+  function validateSave(save) {
+    validate(save?.player);
+    if (!save.records || Array.isArray(save.records) || typeof save.records!=='object') fail(corrupt);
+    // Même déchiffré, un fichier provenant d’un tiers est une entrée non fiable.
+    for (const [k,v] of Object.entries(save.records)) {
+      if (!allowed.test(k) || typeof v !== 'string') fail(corrupt);
+      JSON.parse(v, (key, value) => {
+        if (['__proto__','prototype','constructor'].includes(key) ||
+            /[<>"&]/.test(key) || (typeof value === 'string' && /[<>"&]/.test(value))) fail(corrupt);
+        return value;
+      });
+    }
+  }
+  async function unlock(box, code) {
+    guard();
+    let salt, iv, encrypted;
+    try {
+      if (box.v !== 1 || typeof box.box !== 'string' || box.box.length > 512000 ||
+          box.iv.length!==16 || box.salt.length!==24) fail(corrupt);
+      salt=decode(box.salt); iv=decode(box.iv); encrypted=decode(box.box);
+      if (salt.length!==16 || iv.length!==12 || encrypted.length<16) fail(corrupt);
+    } catch {fail(corrupt)}
+    const key = await derive(code,salt);
+    let result;
+    try {result=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,encrypted)}
+    catch {fail(bad)}
+    try {
+      const save=JSON.parse(decoder.decode(result));
+      validateSave(save);
+      return {key,save,salt};
+    } catch {fail(corrupt)}
+  }
+  // Les onglets concurrents ne doivent jamais écraser une partie plus récente.
+  async function acquire(id) {
+    if (!navigator.locks) return () => {};
+    return new Promise((resolve,reject) => {
+      navigator.locks.request(id,{ifAvailable:true}, lock => {
+        if (!lock) return reject(new Error(busy));
+        return new Promise(release => resolve(release));
+      }).catch(reject);
+    });
+  }
+  async function open({player, name, code, backup}) {
+    guard();
+    let key, save, salt, original=null;
+    if (player) {
+      validate(player);
+      if (read(dataKey(player.name))!==null) fail(duplicate);
+      salt=bytes(16);
+      key=await derive(code,salt);
+      save={player,records:{}};
+    } else {
+      if (!backup) {
+        original=read(dataKey(name));
+        if (original===null) fail(bad);
+        try {backup=JSON.parse(original)} catch {fail(corrupt)}
+      }
+      ({key,save,salt}=await unlock(backup,code));
+      if (original!==null && dataKey(save.player.name)!==dataKey(name)) fail(bad);
+    }
+    const id=dataKey(save.player.name);
+    const release=await acquire(id);
+    let revision=original, pending=Promise.resolve(), active=true, problem=null, dirty=false;
+    const store = {
+      getItem(k) {return save.records[k] ?? null},
+      setItem(k,v) {
+        if (!active || !allowed.test(k) || problem) fail(problem?.message || unavailable);
+        if (save.records[k]!==v) {save.records[k]=v; schedule()}
+      },
+      removeItem(k) {if (active && Object.hasOwn(save.records,k)) {delete save.records[k]; schedule()}}
+    };
+    async function persist() {
+      const iv=bytes(12);
+      const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(JSON.stringify(save)));
+      const update=JSON.stringify({v:1,salt:to64(salt),iv:to64(iv),box:to64(encrypted)});
+      if (read(id)!==revision) fail(revision===null?duplicate:busy);
+      write(id,update);
+      revision=update;
+    }
+    function schedule() {
+      if (dirty || !active) return;
+      dirty=true;
+      pending=pending.then(async () => {
+        dirty=false;
+        if (!problem) await persist();
+      }).catch(error => {
+        problem=error;
+        window.dispatchEvent(new CustomEvent('famiglia-save-failed',{detail:error.message}));
+      });
+    }
+    async function snapshot() {
+      await pending;
+      if (problem) throw problem;
+      return JSON.parse(revision);
+    }
+    try {
+      if (read(id)!==original) fail(original===null?duplicate:busy);
+      if (original===null) await persist();
+      return {player:save.player,store,snapshot,async close(){
+        active=false;
+        try {await snapshot()} finally {release()}
+      }};
+    } catch (e) {release(); throw e}
+  }
+  return {open, nameOk};
+})();
+
+const FamigliaGate = (() => {
+  'use strict';
+  const gate=document.querySelector('#gate'), body=gate.querySelector('#gate-body');
+  const error=gate.querySelector('#gate-error'), popup=document.querySelector('#gate-info');
+  const cloud=window.FamigliaCloud, install=window.FamigliaInstall;
+  const gameDialog=document.getElementById('modal');
+  let vault=null, closed=false, busy=false, installed=navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const symbol=id=>'<svg width="19" height="19" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+ICON[id]+'</svg>';
+  const button=(action,label,cls='gate-link')=>'<button type="button" class="'+cls+'" data-gate="'+action+'">'+label+'</button>';
+  const isPlaying=()=>!document.body.classList.contains('at-gate');
+  const message=(text)=>{error.textContent=text; if (text) error.scrollIntoView({block:'nearest'})};
+  const description='Compte local · Partie solo';
+  const input=(key,title,attrs)=>'<label>'+title+'<input name="'+key+'" required '+attrs+'></label>';
+  const nickname=input('nickname','Pseudo','maxlength="18" placeholder="Ex. Vito" autocomplete="username" autocapitalize="off" spellcheck="false"');
+  const family=input('family','Nom de la famille','maxlength="18" placeholder="Ex. Bellini" autocomplete="off" spellcheck="false"');
+  const code=(key='code',newAccount=false)=>input(key,key==='code'?'Code de jeu':'Confirmez le code',
+    'inputmode="numeric" type="password" maxlength="8" autocomplete="'+(newAccount?'new-password':'current-password')+'" placeholder="8 chiffres"');
+  const submit=title=>'<button class="gate-main" type="submit">'+title+'</button>';
+  const form=(title,fields,subtitle=description)=>'<h2 tabindex="-1">'+title+'</h2><p class="gate-where">'+subtitle+
+    '</p><form novalidate method="post">'+fields+'</form>';
+  const note=text=>'<p class="gate-note">'+text+'</p>';
+  const back=button('home',symbol('caret-left')+' Retour','gate-back');
+  const linkCloud=()=>cloud?button('cloud',cloud.email?'Mon compte en ligne':'Compte en ligne'):'';
+  const showError=e=>e instanceof TypeError?'Service inaccessible. Vérifiez votre connexion.':e.message || 'Action impossible. Réessayez.';
+  const views={
+    home:()=>button('create','Créer un compte','gate-main')+button('login','Se connecter','gate-outline')+
+      button('demo','Jouer en démo '+symbol('arrow-right'),'gate-demo')+linkCloud(),
+    create:()=>form('Créer un compte',nickname+family+code('code',true)+code('confirm',true)+
+      note('Départ au niveau 1 sur cet appareil. Choisissez un code réservé au jeu et conservez-le. Il ne peut pas être réinitialisé.')+
+      submit('Fonder ma famille'))+back,
+    login:()=>form('Se connecter',nickname+code()+note('Utilisez le navigateur et l’appareil qui ont servi à créer le compte.')+
+      submit('Reprendre ma partie'))+button('import','Importer une sauvegarde')+linkCloud()+back,
+    import:()=>form('Importer une partie',input('file','Fichier de sauvegarde','type="file" accept=".famiglia,.json,application/json"')+
+      code()+note('Sur l’appareil d’origine, ouvrez votre profil puis « Exporter ma partie ». Utilisez le même code de jeu pour l’ouvrir ici.')+
+      submit('Restaurer ma partie'),'Sauvegarde chiffrée')+back,
+    cloud:()=>cloud.email?
+      form('Retrouver ma partie',code()+note('La restauration conserve votre code de jeu et ne remplace aucun compte local.')+
+        submit('Restaurer depuis Supabase'),'Compte en ligne · Connecté')+
+        button('login','Ouvrir une partie locale')+button('unpair','Déconnecter le compte en ligne')+back:
+      form('Compte en ligne',input('email','Adresse e-mail','type="email" autocomplete="email"')+
+        note('Pour créer votre compte ou vous connecter, ouvrez le lien reçu par e-mail dans ce navigateur. Connectez-vous ensuite à une partie locale et exportez-la en ligne depuis votre profil.')+
+        submit('Recevoir mon lien'),'Inscription ou connexion par e-mail')+back,
+    sent:()=>'<h2 tabindex="-1">Consultez votre messagerie</h2>'+note('Si le message est arrivé, ouvrez son lien dans le même navigateur, sur cet appareil. Pensez à vérifier les courriers indésirables.')+back
+  };
+  function render(view,focus=true) {
+    gate.dataset.view=view;
+    body.innerHTML=views[view]();
+    message('');
+    window.scrollTo(0,0);
+    if (focus) body.querySelector('h2,button')?.focus({preventScroll:true});
+  }
+  function info(title,html) {
+    popup.innerHTML='<div class="sheet-inner"><h2 id="gate-title"></h2>'+html+button('close','Fermer','outline')+'</div>';
+    popup.querySelector('h2').textContent=title;
+    if (!popup.open) popup.showModal();
+  }
+  function infoText(title,text) {
+    info(title,'<p></p>');
+    popup.querySelector('p').textContent=text;
+  }
+  async function installGame() {
+    if (installed) return infoText('Famiglia est installé','Ouvrez le jeu depuis son icône sur votre écran d’accueil.');
+    if (await install.prompt()) return;
+    info('Installer Famiglia','<p>Sur Android, ouvrez cette page dans Chrome.</p><ol><li>Ouvrez le menu <b>⋮</b> en haut à droite.</li>'+
+      '<li>Appuyez sur <b>Installer et créer un raccourci</b> ou <b>Ajouter à l’écran d’accueil</b>.</li>'+
+      '<li>Choisissez <b>Installer</b> et confirmez.</li></ol><p>Si seul le raccourci est proposé, vérifiez que le jeu est ouvert dans Chrome et que vous êtes en ligne.</p>');
+  }
+  function launch(account) {
+    vault=account;
+    window.FamigliaPlayer=account?.player || null;
+    const demo={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
+    body.replaceChildren();
+    document.body.classList.remove('at-gate');
+    window.scrollTo(0,0);
+    startFamiglia(account?.store || demo);
+    document.querySelector('#content h1')?.setAttribute('tabindex','-1');
+    document.querySelector('#content h1')?.focus({preventScroll:true});
+  }
+  function exit() {
+    history.replaceState(null,'',location.pathname);
+    location.reload();
+  }
+  async function logout() {
+    if (closed) return;
+    closed=true;
+    try {
+      await vault?.close();
+      if (cloud?.email) await cloud.logout();
+      exit();
+    } catch (e) {
+      info('Sauvegarde impossible','<p>Les dernières modifications risquent d’être perdues.</p>'+button('force','Quitter quand même','outline'));
+      closed=false;
+    }
+  }
+  async function download() {
+    const data=await vault.snapshot();
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='Famiglia-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    infoText('Sauvegarde exportée','Conservez le fichier et votre code de jeu séparément. Pour reprendre sur un autre appareil, choisissez « Se connecter » puis « Importer une sauvegarde ».');
+  }
+  async function upload() {
+    const remote=await cloud.pull();
+    const revision=remote?.revision || 0;
+    async function commit() {
+      await cloud.push(await vault.snapshot(),revision);
+      infoText('Sauvegarde en ligne','Votre partie chiffrée est enregistrée. Sur un autre appareil, utilisez votre compte en ligne et votre code de jeu.');
+    }
+    if (!remote) return commit();
+    info('Remplacer la copie en ligne ?', '<p>Cette action remplacera la sauvegarde en ligne de ce compte par votre partie locale actuelle.</p><button class="primary" id="replace-cloud">Remplacer la copie</button>');
+    popup.querySelector('#replace-cloud').onclick=async e=>{
+      e.currentTarget.disabled=true;
+      try {await commit()} catch(err) {infoText('Envoi impossible',showError(err))}
+    };
+  }
+  function tools() {
+    return '<div class="gate-tools">'+(vault?
+      button('export',symbol('shield-check')+' Exporter ma partie','outline')+
+      (cloud?.email?button('upload','Sauvegarder en ligne','outline'):''):'')+
+      (!installed?button('install','Installer Famiglia','outline'):'')+
+      button('logout',vault?'Se déconnecter':'Quitter la démo','gate-signout')+'</div>';
+  }
+  const menu=()=>button('logout',symbol('user-plus')+(vault?'Se déconnecter':'Quitter la démo'));
+  document.addEventListener('click',async e=>{
+    const ctrl=e.target.closest('button[data-gate]');
+    if (!ctrl || busy) return;
+    const act=ctrl.dataset.gate;
+    try {
+      switch (act) {
+        case 'close': return popup.close();
+        case 'install': return await installGame();
+        case 'demo': return launch(null);
+        case 'logout': return await logout();
+        case 'force': return exit();
+        case 'unpair': await cloud.logout(); return render('home');
+        case 'export': return await download();
+        case 'upload': return await upload();
+        default: if (Object.hasOwn(views,act) && !isPlaying()) render(act);
+      }
+    } catch(err) {infoText('Action impossible',showError(err))}
+  });
+  gate.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if (busy) return;
+    const view=gate.dataset.view, fields=new FormData(e.target);
+    const get=key=>String(fields.get(key)||'').normalize('NFC').trim();
+    const name=get('nickname'), pin=get('code');
+    message('');
+    busy=true;
+    gate.classList.add('busy');
+    const btn=e.target.querySelector('button[type=submit]');
+    btn.disabled=true;
+    try {
+      if (view==='cloud' && !cloud.email) {
+        if (!get('email') || !e.target.elements.email.validity.valid) throw Error('Saisissez une adresse e-mail valide.');
+        await cloud.sendLink(get('email'));
+        return render('sent');
+      }
+      if (!/^[0-9]{8}$/.test(pin)) throw Error('Le code de jeu doit contenir exactement 8 chiffres.');
+      const options={code:pin};
+      if (view==='create') {
+        if (pin!==get('confirm')) throw Error('Les deux codes ne correspondent pas.');
+        if (/^(\d)\1{7}$/.test(pin) || ['12345678','87654321'].includes(pin)) throw Error('Choisissez un code moins facile à deviner.');
+        options.player={name,family:get('family')};
+      } else if (view==='login') {
+        if (!FamigliaVault.nameOk(name,3)) throw Error('Saisissez votre pseudo.');
+        options.name=name;
+      } else if (view==='import') {
+        const file=fields.get('file');
+        if (!file?.size || file.size>520000) throw Error('Sélectionnez un fichier de sauvegarde Famiglia valide.');
+        try {options.backup=JSON.parse(await file.text())} catch {throw Error('Fichier illisible. Choisissez une sauvegarde Famiglia.')}
+        if (!options.backup) throw Error('Fichier de sauvegarde vide.');
+      } else if (view==='cloud') {
+        const snapshot=await cloud.pull();
+        if (!snapshot) throw Error('Aucune copie en ligne. Ouvrez votre partie locale et sauvegardez-la depuis votre profil.');
+        options.backup=snapshot.data;
+      } else return;
+      launch(await FamigliaVault.open(options));
+    } catch(err) {
+      if (isPlaying()) infoText('Ouverture impossible',showError(err)); else message(showError(err));
+    } finally {
+      busy=false; btn.disabled=false;
+      gate.classList.remove('busy');
+    }
+  });
+  window.addEventListener('appinstalled',()=>{
+    installed=true;
+    document.querySelectorAll('[data-gate="install"]').forEach(el=>el.hidden=true);
+  });
+  window.addEventListener('famiglia-save-failed',e=>{
+    const warning=document.querySelector('#vault-alert');
+    warning.textContent='Sauvegarde interrompue. '+e.detail;
+    warning.hidden=false;
+  });
+  document.body.style.setProperty('--city','url("'+IMG.city+'")');
+  if (installed) gate.querySelector('.get-app').hidden=true;
+  if (cloud) {
+    cloud.init().then(()=>render(cloud.email?'cloud':'home',false)).catch(e=>{render('home',false);message(showError(e))});
+  } else render('home',false);
+  return {tools,menu,get closed(){return closed}};
+})();
+
+function startFamiglia(localStorage){
+"use strict";
+
 // Famiglia — simulation locale. Les échéances sont des dates absolues pour
+const FamigliaIdentity = (function identity(player) {
+  if (!player) return {custom:false, name:'Don Moretti', family:'Moretti'};
+  const label = (value, min, fallback) => {
+    const text = typeof value === 'string' ? value.normalize('NFC').trim() : '';
+    // Les libellés apparaissent dans du texte et des attributs entre guillemets.
+    // Ne jamais laisser une balise, une entité ou un délimiteur HTML y entrer.
+    return text.length >= min && text.length <= 18 && /^[\p{Script=Latin}0-9 .’'-]+$/u.test(text)
+      ? text : fallback;
+  };
+  window.document?.documentElement?.setAttribute('data-famiglia-custom', '');
+  return {custom:true, name:label(player.name, 3, 'Parrain'), family:label(player.family, 2, 'Falco')};
+})(window.FamigliaPlayer);
 // que fermer la page ou suspendre le téléphone ne bloque pas la progression.
 (function () {
   "use strict";
@@ -774,6 +1287,16 @@ const ICON = {
     ? catalog[type].find(item => item.id === id) : undefined;
 
   function initial(now) {
+    if (FamigliaIdentity.custom) return (function starter(now) {
+  // 6 × 240 + 5 × 80 = 1 840 points. Le premier chantier atteint le niveau 2.
+  return {
+    resources:{cash:4800, alcohol:650, guns:35, ammo:640},
+    levels:{bank:1, bar:1, distillery:1, arms:1, ammo:1, training:1},
+    units:{thug:3, spy:1, guard:1},
+    tasks:[], reports:[], serial:0, last:now,
+    carry:{cash:0, alcohol:0, guns:0, ammo:0}
+  };
+})(now);
     return {
       resources: { cash: 128450, alcohol: 34200, guns: 12540, ammo: 86920 },
       levels: { bank: 8, bar: 10, distillery: 6, arms: 5, ammo: 7, training: 5 },
@@ -1166,7 +1689,7 @@ const ICON = {
   function take(district) {
     if (!districts.includes(district) || state.owners[district] === "don") return false;
     occupy(district, "don");
-    log(Date.now(), "don", district, `La famille Moretti prend le contrôle de ${district}.`);
+    log(Date.now(), "don", district, `La famille ${FamigliaIdentity.family} prend le contrôle de ${district}.`);
     return true;
   }
   function capture(district) {
@@ -1184,13 +1707,13 @@ const ICON = {
       state.wins++;
       if (!district || !take(district)) {
         log(Date.now(), "don", location, opponent
-          ? `Don Moretti remporte son défi contre ${opponent.name}.`
-          : `La famille Moretti conserve ${location}.`);
+          ? `${FamigliaIdentity.name} remporte son défi contre ${opponent.name}.`
+          : `La famille ${FamigliaIdentity.family} conserve ${location}.`);
       }
     } else {
       state.losses++;
-      const text = opponent ? `${opponent.name} repousse le défi de Don Moretti.`
-        : `La famille Moretti se retire de ${location}.`;
+      const text = opponent ? `${opponent.name} repousse le défi de ${FamigliaIdentity.name}.`
+        : `La famille ${FamigliaIdentity.family} se retire de ${location}.`;
       log(Date.now(), opponent?.id || "don", location, text);
     }
     save();
@@ -1305,8 +1828,8 @@ const ICON = {
   if (typeof module !== "undefined") module.exports = Rivals;
 })();
 
-</script>
-  <script>
+
+
 'use strict';
 const $ = selector => document.querySelector(selector);
 const GameUI = {
@@ -1362,7 +1885,7 @@ function navigation(){
     <div class="account">
       ${first?`<button class="quick-time" data-action="queue" aria-label="Actions en cours">${icon('hourglass-high',15)}<span data-time="${first.id}"></span></button>`:''}
       <button class="mail" data-nav="reports" aria-label="Rapports, ${unread()} non lus">${icon('envelope-simple',27)}${badge()}</button>
-      <button class="profile" data-action="profile">${img('don','avatar','Don Moretti')}<span><b>Don Moretti</b><small>${icon('star',13)}Niveau ${rank()}</small></span>${icon('caret-down',14)}</button>
+      <button class="profile" data-action="profile">${img('don','avatar',FamigliaIdentity.name)}<span><b>${FamigliaIdentity.name}</b><small>${icon('star',13)}Niveau ${rank()}</small></span>${icon('caret-down',14)}</button>
     </div></div>`;
   const short = {home:'QG',rooms:'Salles',units:'Recrues',map:'Carte'};
   $('#dock').innerHTML=Object.entries(short).map(([key,title])=>`<button data-nav="${key}" ${page===key?'aria-current="page"':''}>${icon(GameUI[key][1],23)}${title}</button>`).join('')+
@@ -1471,25 +1994,25 @@ function jobs(){
     }).join('')}</div>`;
 }
 const members = [
-  ['don','Don Moretti','Parrain'], ['elena','Elena Greco','Conseillère'],
+  ['don',FamigliaIdentity.name,'Parrain'], ['elena','Elena Greco','Conseillère'],
   ['carlo','Carlo Romano','Comptable'], ['eddie','Eddie Brooks','Chef de secteur'],
   ['luca','Luca Ferri','Sous-chef'], ['owen','Owen Quinn','Chauffeur']
 ];
 function family(){
-  return `${pageHead('Famille Moretti','Little Italy · Chicago',go('Classement','ranks','outline'))}
+  return `${pageHead('Famille '+FamigliaIdentity.family,'Little Italy · Chicago',go('Classement','ranks','outline'))}
     <div class="family"><section class="card family-record">
       <div class="crest">${wordmark}</div>
-      <h2>Les Moretti</h2><p>Depuis 1921, la famille tient ses quartiers au-dessus d’un bar clandestin de Taylor Street.</p>
+      <h2>Les ${FamigliaIdentity.family}</h2><p>Depuis 1921, la famille tient ses quartiers au-dessus d’un bar clandestin de Taylor Street.</p>
       <dl><dt>Influence</dt><dd>${num(influence())} pts</dd><dt>Membres</dt><dd>${members.length}</dd><dt>Hommes disponibles</dt><dd>${G.available()}</dd></dl>
       ${go('Recrutement','units')}</section>
       <div class="card members">${members.map(([id,n,title])=>`<div class="member">${img(id,'avatar')}<span><b>${n}</b><small>${title}</small></span>${id==='don'?icon('crown',24):''}</div>`).join('')}</div>
     </div>`;
 }
 function ranks(){
-  const families=[['Vitale','The Loop',20120],['Salerno','Chinatown',18200],['Rinaldi','Bridgeport',15320],['Moretti','Little Italy',influence()],['O’Malley','North Side',10800],['Fontana','West Town',9960],['Hale','South Side',8640]].sort((a,b)=>b[2]-a[2]);
+  const families=[['Vitale','The Loop',20120],['Salerno','Chinatown',18200],['Rinaldi','Bridgeport',15320],[FamigliaIdentity.family,'Little Italy',influence()],['O’Malley','North Side',10800],['Fontana','West Town',9960],['Hale','South Side',8640]].sort((a,b)=>b[2]-a[2]);
   return `${pageHead('Classement','Familles de Chicago · Classement simulé',go('Ma famille','family','outline'))}
     <div class="card rankings"><div class="row heading"><b>Rang</b><b>Famille</b><b>Quartier</b><b>Influence</b></div>
-    ${families.map(([n,d,value],i)=>`<div class="row ${n==='Moretti'?'me':''}"><b>${i<3?icon('medal',22):''}${i+1}</b><span>${n}</span><span>${d}</span><b>${num(value)}</b></div>`).join('')}</div>`;
+    ${families.map(([n,d,value],i)=>`<div class="row ${n===FamigliaIdentity.family?'me':''}"><b>${i<3?icon('medal',22):''}${i+1}</b><span>${n}</span><span>${d}</span><b>${num(value)}</b></div>`).join('')}</div>`;
 }
 function reports(){
   const filters = {all:'Tous', new:'Non lus',upgrade:'Salles',recruit:'Recrutement',mission:'Opérations'};
@@ -1656,15 +2179,15 @@ function show(action,refresh=false){
     }
     case 'report': html=readableReport(id);break;
     case 'goods': html=resources(id);break;
-    case 'profile': html=sheet('Don Moretti',`<div class="tag">${icon('star',16)}Niveau ${rank()} · Parrain</div>
+    case 'profile': html=sheet(FamigliaIdentity.name,`<div class="tag">${icon('star',16)}Niveau ${rank()} · Parrain</div>
       <dl><dt>Influence</dt><dd>${num(influence())} pts</dd><dt>Quartier</dt><dd>Little Italy</dd>
       <dt>Hommes disponibles</dt><dd>${G.available()}</dd></dl>
       <p>Chaque niveau de salle rapporte 240 points d’influence et chaque recrue 80 points. Un duel gagné rapporte 120 points. Vous gagnez un niveau tous les 1 000 points.</p>
-      ${go('Ma famille','family')}`,banner('don','portrait'));break;
-    case 'menu':html=sheet('Famiglia',`<nav class="menu">${Object.keys(GameUI).map(navItem).join('')}${actionButton('Actions en cours','queue','hourglass-high','')}${actionButton('Paramètres','settings','gear-six','')}</nav>`);break;
-    case 'settings':html=sheet('Paramètres',`${alertSettings()}<div class="tag">Famiglia · Chicago 1928</div><p>Partie solo. Les duels comptent pour le classement. Les opérations classiques réussissent automatiquement.</p>
-      <p>${G.persistent?'La partie est enregistrée dans ce navigateur. Les travaux et la production continuent en votre absence.':'Le stockage local est indisponible. La progression sera perdue si vous fermez la page.'}</p>
-      ${actionButton('Réinitialiser la maquette','confirm','arrows-clockwise','outline')}`);break;
+      ${go('Ma famille','family')}${FamigliaGate.tools()}`,banner('don','portrait'));break;
+    case 'menu':html=sheet('Famiglia',`<nav class="menu">${FamigliaGate.menu()}${Object.keys(GameUI).map(navItem).join('')}${actionButton('Actions en cours','queue','hourglass-high','')}${actionButton('Paramètres','settings','gear-six','')}</nav>`);break;
+    case 'settings':html=sheet('Paramètres',`${FamigliaGate.tools()}${alertSettings()}<div class="tag">Famiglia · Chicago 1928</div><p>Partie solo. Les duels comptent pour le classement. Les opérations classiques réussissent automatiquement.</p>
+      <p>${G.persistent?'La sauvegarde automatique se fait sur cet appareil. Les travaux et la production continuent en votre absence.':'Le stockage local est indisponible. La progression sera perdue si vous fermez la page.'}</p>
+      ${actionButton('Recommencer la partie','confirm','arrows-clockwise','outline')}`);break;
     case 'confirm':html=sheet('Recommencer la partie ?',`<p>Votre progression locale sera remplacée par la situation de départ.</p>
       ${actionButton('Réinitialiser','reset','arrows-clockwise')}${actionButton('Annuler','close','','link')}`);break;
     default:return;
@@ -1695,7 +2218,7 @@ function refreshQuote(delta=0){
 }
 function advance(away=false){
   // La reprise calcule les échéances en un seul passage et regroupe les alertes.
-  if(document.hidden)return;
+  if(document.hidden || FamigliaGate.closed)return;
   if(G.tick()){
     paint();
     if(modal.open){
@@ -1768,7 +2291,7 @@ for(const name of ['map','city'])document.body.style.setProperty('--'+name,'url(
 const City = (()=>{
 'use strict';
 const R=window.Rivals, people=window.Population;
-const self={id:'don',name:'Don Moretti',family:'Moretti',district:'Little Italy',portrait:'don'};
+const self={id:'don',name:FamigliaIdentity.name,family:FamigliaIdentity.family,district:'Little Italy',portrait:'don'};
 const plots={
   'West Town':[15,24], 'North Side':[46,11], 'Lincoln Park':[78,15],
   'Little Italy':[18,48], 'River North':[53,31], 'The Loop':[81,40],
@@ -1959,7 +2482,7 @@ function handleCity(command){
       const name=districtName(+id);
       if(!owner(name)&&R.capture(name)){
         moveTo(name);
-        toast(`${name} rejoint la famille Moretti.`);
+        toast(`${name} rejoint la famille ${FamigliaIdentity.family}.`);
       }
       break;
     }
@@ -2076,7 +2599,10 @@ navigate(location.hash.slice(1)||'map');
 collectAlerts(true);
 setInterval(advance,1000);
 
+
+}
 </script>
+  
 </body>
 </html>
 
