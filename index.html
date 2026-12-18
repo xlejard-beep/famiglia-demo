@@ -862,6 +862,181 @@ const ICON = {
 
 </script>
   <script>
+// Intégré uniquement quand les deux paramètres publics sont fournis au build.
+// La clé du coffre local et le code de jeu ne passent jamais par ce module.
+function createCloud(url, publishable) {
+  'use strict';
+  if (!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url) ||
+      !/^sb_publishable_[a-zA-Z0-9_-]{20,}$/.test(publishable)) {
+    throw new Error('Configuration publique Supabase incorrecte.');
+  }
+  const home = new URL('./', location.href).href;
+  const prefix = 'famiglia.auth.' + url + ':' + home;
+  const loginKey = prefix + ':session';
+  const pendingKey = prefix + ':pkce';
+  const loginRequired = 'Reconnectez-vous au compte en ligne pour continuer.';
+  const invalidLink = 'Demandez un nouveau lien et ouvrez-le dans le navigateur qui a fait la demande.';
+  const conflict = 'La sauvegarde en ligne a changé. Vérifiez sa version avant de réessayer.';
+  const unavailable = 'Le stockage du navigateur est indisponible. Autorisez les données du site.';
+  const fail = (message, code) => { throw Object.assign(new Error(message), {code}) };
+  const format64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)))
+    .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const digest = async text => format64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)));
+  const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+  const revisionOK = n => Number.isSafeInteger(n) && n > 0;
+  let session = null, refreshing = null, generation = 0;
+
+  function envelope(raw) {
+    const {v,salt,iv,box} = raw || {};
+    if (v !== 1 || typeof salt !== 'string' || !/^[A-Za-z0-9+/]{22}==$/.test(salt) ||
+        typeof iv !== 'string' || !/^[A-Za-z0-9+/]{16}$/.test(iv) ||
+        typeof box !== 'string' || box.length < 24 || box.length > 512000 ||
+        box.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(box)) {
+      fail('Format de sauvegarde incompatible.');
+    }
+    return {v,salt,iv,box};
+  }
+  function validSession(s) {
+    return s && typeof s.id === 'string' && uuid.test(s.id) && typeof s.email === 'string' &&
+      s.email.includes('@') && Number.isFinite(s.until) && typeof s.access === 'string' &&
+      !!s.access && typeof s.refresh === 'string' && !!s.refresh;
+  }
+  function clearSession() {
+    generation++;
+    session = refreshing = null;
+    try { sessionStorage.removeItem(loginKey) } catch { fail(unavailable) }
+  }
+  function saveSession(token, ticket, previousId) {
+    if (generation !== ticket) fail(loginRequired);
+    const user = token?.user;
+    const next = {id:user?.id, email:user?.email, access:token?.access_token,
+      refresh:token?.refresh_token, until:Date.now()+token?.expires_in*1000};
+    if (!validSession(next) || (previousId && next.id !== previousId)) fail(loginRequired);
+    try { sessionStorage.setItem(loginKey,JSON.stringify(next)) } catch { fail(unavailable) }
+    session = next;
+  }
+  async function request(path, method, body, bearer) {
+    const headers = {apikey:publishable};
+    if (bearer) headers.Authorization = 'Bearer ' + bearer;
+    if (body) headers['Content-Type'] = 'application/json';
+    if (body && path.startsWith('/rest/')) headers.Prefer = 'return=representation';
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(),15000);
+    let response, result;
+    try {
+      response = await fetch(url+path,{method,headers,body:JSON.stringify(body),credentials:'omit',
+        cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:abort.signal});
+      if (response.ok && response.status !== 204) result = await response.json();
+    } catch { fail('Connexion impossible. Vérifiez le réseau puis réessayez.', 'network') }
+    finally { clearTimeout(timer) }
+    if (response.ok) return result;
+    if (response.status === 429) fail('Trop de demandes. Patientez avant de réessayer.');
+    if (response.status === 409) fail(conflict,'conflict');
+    if (path.includes('grant_type=pkce')) fail(invalidLink);
+    if (response.status === 401 || (path.includes('grant_type=refresh_token') && response.status === 400)) {
+      if (!path.includes('/logout')) clearSession();
+      fail(loginRequired);
+    }
+    if (path.includes('/otp?')) fail('Envoi du lien impossible. Vérifiez votre adresse ou réessayez plus tard.');
+    fail('La sauvegarde en ligne est temporairement indisponible.');
+  }
+  async function sendLink(email) {
+    email = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
+      fail('Saisissez une adresse e-mail valide.');
+    const verifier = format64(crypto.getRandomValues(new Uint8Array(32)));
+    const pending = JSON.stringify({verifier,expires:Date.now()+3600000});
+    const challenge = await digest(verifier);
+    // L’application mail peut ouvrir un autre onglet dans le même navigateur.
+    let previous;
+    try {
+      previous = localStorage.getItem(pendingKey);
+      localStorage.setItem(pendingKey,pending);
+    } catch { fail(unavailable) }
+    try {
+      await request('/auth/v1/otp?redirect_to='+encodeURIComponent(home),'POST',
+        {email,create_user:true,code_challenge:challenge,code_challenge_method:'s256'});
+    } catch (error) {
+      if (localStorage.getItem(pendingKey) === pending) {
+        if (previous) localStorage.setItem(pendingKey,previous);
+        else localStorage.removeItem(pendingKey);
+      }
+      throw error;
+    }
+  }
+  async function init() {
+    const {searchParams:q,hash} = new URL(location.href);
+    const fragment = new URLSearchParams(hash.slice(1));
+    const code = q.get('code');
+    const bad = q.has('error') || fragment.has('error') || fragment.has('access_token');
+    if (q.has('code') || bad) history.replaceState(null,'',home);
+    if (bad) fail(invalidLink);
+    let pending;
+    try {
+      pending = JSON.parse(localStorage.getItem(pendingKey));
+      if (pending && !(pending.expires > Date.now())) {
+        localStorage.removeItem(pendingKey);
+        pending = null;
+      }
+    } catch { fail(unavailable) }
+    if (!q.has('code')) {
+      let existing;
+      try { existing = JSON.parse(sessionStorage.getItem(loginKey)) } catch { fail(unavailable) }
+      session = validSession(existing) ? existing : null;
+      return;
+    }
+    if (!code || !/^[A-Za-z0-9_-]{43}$/.test(pending?.verifier)) fail(invalidLink);
+    clearSession();
+    const ticket = generation;
+    const token = await request('/auth/v1/token?grant_type=pkce','POST',
+      {auth_code:code,code_verifier:pending.verifier});
+    if (localStorage.getItem(pendingKey) === JSON.stringify(pending)) localStorage.removeItem(pendingKey);
+    saveSession(token,ticket);
+  }
+  async function current() {
+    if (!session) fail(loginRequired);
+    if (session.until <= Date.now()+30000) {
+      if (!refreshing) {
+        const ticket = generation, {id,refresh} = session;
+        refreshing = request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:refresh})
+          .then(token => saveSession(token,ticket,id)).finally(() => {refreshing=null});
+      }
+      await refreshing;
+    }
+    if (!session) fail(loginRequired);
+    return session;
+  }
+  const table = '/rest/v1/famiglia_saves';
+  async function pull() {
+    const {id,access} = await current();
+    const rows = await request(table+'?select=revision,data&user_id=eq.'+id,'GET',undefined,access);
+    if (Array.isArray(rows) && rows.length === 0) return null;
+    if (rows?.length !== 1 || !revisionOK(rows[0]?.revision)) fail('Version en ligne illisible.');
+    return {revision:rows[0].revision,data:envelope(rows[0].data)};
+  }
+  async function push(data,revision) {
+    if (revision !== 0 && !revisionOK(revision)) fail('Version attendue manquante.');
+    const payload = {data:envelope(data)};
+    const {id,access} = await current();
+    // POST refuse tout doublon. PATCH vérifie la révision sur la ligne verrouillée.
+    const filter = revision === 0 ? '' : '&user_id=eq.'+id+'&revision=eq.'+revision;
+    const rows = await request(table+'?select=revision'+filter,revision ? 'PATCH':'POST',payload,access);
+    if (rows?.length !== 1 || rows[0]?.revision !== revision+1) fail(conflict,'conflict');
+    return rows[0].revision;
+  }
+  async function logout() {
+    const access = session?.access;
+    clearSession();
+    localStorage.removeItem(pendingKey);
+    if (access) {
+      try { await request('/auth/v1/logout?scope=local','POST',undefined,access) }
+      catch { /* En mode hors ligne, l’onglet est déconnecté localement. */ }
+    }
+  }
+  return {init, get email(){return session?.email ?? null}, sendLink,pull,push,logout};
+}
+
+window.FamigliaCloud = createCloud("https://enfpzyaywjbkklnmgggn.supabase.co","sb_publishable_yI9k3cBwdeqMUpN9DORl5g_eA-vOlU4");
 // Une partie par pseudo. Le code de jeu et la clé restent en mémoire, jamais
 // dans le stockage du navigateur, dans l’URL ou dans les fichiers de secours.
 const FamigliaVault = (() => {
@@ -1038,11 +1213,11 @@ const FamigliaGate = (() => {
   const linkCloud=()=>cloud?button('cloud',cloud.email?'Mon compte en ligne':'Compte en ligne'):'';
   const showError=e=>e instanceof TypeError?'Service inaccessible. Vérifiez votre connexion.':e.message || 'Action impossible. Réessayez.';
   const views={
-    home:()=>button('create','Créer un compte','gate-main')+button('login','Se connecter','gate-outline')+
+    home:()=>(cloud?.email?'<p class="gate-where">Compte en ligne connecté. Ouvrez ou créez une partie, puis choisissez « Sauvegarder en ligne » dans votre profil.</p>':'')+button('create','Créer un compte','gate-main')+button('login','Se connecter','gate-outline')+
       button('demo','Jouer en démo '+symbol('arrow-right'),'gate-demo')+linkCloud(),
     create:()=>form('Créer un compte',nickname+family+code('code',true)+code('confirm',true)+
       note('Départ au niveau 1 sur cet appareil. Choisissez un code réservé au jeu et conservez-le. Il ne peut pas être réinitialisé.')+
-      submit('Fonder ma famille'))+back,
+      submit('Fonder ma famille'))+(cloud && !cloud.email?button('cloud','Créer mon compte par e-mail'):'')+back,
     login:()=>form('Se connecter',nickname+code()+note('Utilisez le navigateur et l’appareil qui ont servi à créer le compte.')+
       submit('Reprendre ma partie'))+button('import','Importer une sauvegarde')+linkCloud()+back,
     import:()=>form('Importer une partie',input('file','Fichier de sauvegarde','type="file" accept=".famiglia,.json,application/json"')+
@@ -1053,7 +1228,8 @@ const FamigliaGate = (() => {
         submit('Restaurer depuis Supabase'),'Compte en ligne · Connecté')+
         button('login','Ouvrir une partie locale')+button('unpair','Déconnecter le compte en ligne')+back:
       form('Compte en ligne',input('email','Adresse e-mail','type="email" autocomplete="email"')+
-        note('Pour créer votre compte ou vous connecter, ouvrez le lien reçu par e-mail dans ce navigateur. Connectez-vous ensuite à une partie locale et exportez-la en ligne depuis votre profil.')+
+        note('Accès en ligne réservé aux membres du projet pendant les essais. Les autres joueurs peuvent créer un compte local et exporter leur partie.')+
+        note('Ouvrez le lien reçu par e-mail dans ce navigateur. Ouvrez ensuite votre partie et sauvegardez-la en ligne depuis votre profil.')+
         submit('Recevoir mon lien'),'Inscription ou connexion par e-mail')+back,
     sent:()=>'<h2 tabindex="-1">Consultez votre messagerie</h2>'+note('Si le message est arrivé, ouvrez son lien dans le même navigateur, sur cet appareil. Pensez à vérifier les courriers indésirables.')+back
   };
@@ -1215,7 +1391,7 @@ const FamigliaGate = (() => {
   document.body.style.setProperty('--city','url("'+IMG.city+'")');
   if (installed) gate.querySelector('.get-app').hidden=true;
   if (cloud) {
-    cloud.init().then(()=>render(cloud.email?'cloud':'home',false)).catch(e=>{render('home',false);message(showError(e))});
+    cloud.init().then(()=>render('home',false)).catch(e=>{render('home',false);message(showError(e))});
   } else render('home',false);
   return {tools,menu,get closed(){return closed}};
 })();

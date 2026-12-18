@@ -2,13 +2,13 @@
 
 // Le générateur remplace ces deux valeurs à chaque assemblage.
 const files = {
-  "./index.html": "sha256-z4VNADsN7UA46LjxkTsRkOsnta3nfBHex248JvyBmFY=",
+  "./index.html": "sha256-lwPZA0ykV2V8OKLrzFooTzYzdX8SMd9ZLPktOKHRVyA=",
   "./manifest.webmanifest": "sha256-TO8N3jFnaTGS+XZPQo7ppuQzdPN56wBUDbDHVe4NU/o=",
   "./icon-192.png": "sha256-A8amq9kuJwhKguDIY7pTpSPo5It0ER55NPbvB3eVZSE=",
   "./icon-512.png": "sha256-uFn2bKwa0AP98J0XGCtpUOWR4q2myzS2/T/a1UQZjjU=",
   "./icon-maskable.png": "sha256-dr+hGJsgue/HADEEXXLjQjM5IV0yVRTYb5hN3wof75M="
 };
-const version = 'a603af5f7ba9d7252462';
+const version = 'e64ee96e8c2211ba081f';
 const scope = self.registration.scope;
 const prefix = 'famiglia-offline:' + scope + '|';
 const bucket = prefix + version;
